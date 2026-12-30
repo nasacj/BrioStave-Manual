@@ -22,13 +22,12 @@ APP = "BrioStave"
 # (page, Chinese label, English label). Filled in once the app's pages are known.
 NAV = [
     (("开始", "Start"), [("index", "首页", "Home")]),
+    (("关于", "About"), [("privacy", "隐私政策", "Privacy policy")]),
 ]
 
 
-# A placeholder mark until the app's own icon is known.
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/>'
-        '<text x="16" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" '
-        'font-family="-apple-system,Helvetica,Arial">B</text></svg>')
+# The app's own icon, 128 px, from its asset catalogue.
+LOGO = '<img src="{base}assets/icon.png" alt="" width="32" height="32">'
 
 
 def flat(items):
@@ -49,10 +48,6 @@ TEXT = {
                " updated with the app. If something is wrong or unclear, tell the author."),
 }
 
-LOGO_UNUSED = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/>'
-        '<path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" '
-        'stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-
 TEMPLATE = """<!doctype html>
 <html lang="{lang}">
 <head>
@@ -60,6 +55,8 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · {suffix}</title>
 <meta name="description" content="{summary}">
+<link rel="icon" type="image/png" href="{base}assets/icon.png">
+<link rel="apple-touch-icon" href="{base}assets/icon.png">
 <link rel="stylesheet" href="{base}assets/style.css?v={version}">
 <script>window.MANUAL = {{copy: "{copy}", copied: "{copied}"}};</script>
 <script src="{base}assets/site.js?v={version}"></script>
@@ -155,7 +152,7 @@ def build(lang):
                       if os.path.exists(os.path.join(OUT, "img", lang, m[2])) else f'{m[1]}="{base}img/{m[2]}"',
                       body)
         body = body.replace('href="data/', f'href="{base}data/')
-        page = TEMPLATE.format(app=APP, version=version(), title=html.escape(title), summary=html.escape(summary), logo=LOGO, base=base,
+        page = TEMPLATE.format(app=APP, version=version(), title=html.escape(title), summary=html.escape(summary), logo=LOGO.format(base=base), base=base,
                                nav="\n".join(nav), body=body, pager="\n".join(pager), other_href=other_href,
                                **{k: t[k] for k in ("lang", "site", "suffix", "soon", "other", "menu", "theme",
                                                     "copy", "copied", "footer")})
