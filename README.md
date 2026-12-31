@@ -16,4 +16,6 @@ open docs/index.html        # preview
 ```
 
 The list of pages and their order is `NAV` in `tools/build.py`. A page that exists in
-only one language shows as "being written" in the other. Screenshots go in `docs/img`.
+only one language shows as "being written" in the other. Every screenshot is taken on an
+iPhone and on an iPad (`docs/img/<lang>/iphone` and `…/ipad`, same file name) and placed with
+`<!-- shot: NAME | caption -->`; the switch in the header shows one or the other.

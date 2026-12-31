@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>录音 · BrioStave 使用手册</title>
+<meta name="description" content="对着谱子录下自己弹的，回放时竖线跟着你的速度走，可以导出和分享。">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=7770c908">
+<script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
+<script src="../assets/site.js?v=7770c908"></script>
+</head>
+<body data-soon="编写中">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="目录">☰</button>
+  <a class="brand" href="index.html"><img src="../assets/icon.png" alt="" width="32" height="32"><span>BrioStave <small>使用手册</small></span></a>
+  <span class="spacer"></span>
+  <div class="devices" role="group" aria-label="截图用哪种设备"><button type="button" data-device="iphone">iPhone</button><button type="button" data-device="ipad">iPad</button></div>
+  <a class="iconbtn langlink" href="../index.html">English</a>
+  <button class="iconbtn" id="theme" aria-label="切换深色或浅色">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>开始</h4>
+<a href="index.html">首页</a>
+<h4>导入和浏览</h4>
+<a href="import.html">导入乐谱</a>
+<a href="browse.html">浏览和播放</a>
+<a href="edit.html">更正乐谱</a>
+<a href="fingering.html">标指法</a>
+<h4>曲库</h4>
+<a href="library.html">曲库</a>
+<h4>练琴</h4>
+<a href="practise.html">练琴</a>
+<h4>录音</h4>
+<a class="on" href="record.html">录音</a>
+<h4>笔记</h4>
+<a href="notes.html">笔记</a>
+<h4>分享</h4>
+<a href="share.html">分享</a>
+<h4>关于</h4>
+<a href="limits.html">常见问题</a>
+<a href="privacy.html">隐私政策</a>
+<a href="credits.html">致谢与授权</a>
+</nav>
+<main>
+<h1>录音</h1>
+<p class="lede">对着谱子录下自己弹的。回放时竖线跟着你当时的快慢走，弹到哪个音，哪个音闪绿。</p>
+
+<h2 id="ways">两种录法</h2>
+<p>先点要开始的小节，再点底部的<b>录音</b>：</p>
+<figure class="app"><img class="shot on-iphone only-iphone" src="../img/zh/iphone/record-ways.png" width="640" height="1391" loading="lazy" alt=""><img class="shot on-ipad only-ipad" src="../img/zh/ipad/record-ways.png" width="1120" height="1625" loading="lazy" alt=""></figure>
+<table>
+<tr><th>录法</th><th>怎么录</th></tr>
+<tr><td><b>自由弹</b></td><td>不用设速度，想快想慢都行。弹完按红键停，App 自己把录音和谱子对上。</td></tr>
+<tr><td><b>跟着竖线弹</b></td><td>倒数 5 秒，竖线按现在设的速度走。走完再录 3 秒，自动停。中途想停就按红键。</td></tr>
+</table>
+<p>录音时 App 不出声，节拍器只闪不响，免得录进去。录音中可以上下滑动翻谱。</p>
+<figure class="app"><img class="shot on-iphone only-iphone" src="../img/zh/iphone/record-live.png" width="640" height="1391" loading="lazy" alt=""><img class="shot on-ipad only-ipad" src="../img/zh/ipad/record-live.png" width="1120" height="1625" loading="lazy" alt=""></figure>
+
+<h2 id="keep">录完以后</h2>
+<ol class="steps">
+<li><strong>听一下</strong>不满意就点<b>不要了</b>。</li>
+<li><strong>改名字</strong>App 已经起好一个，写着曲名和日期，跟着竖线弹的还有速度。不改也行。</li>
+<li><strong>点保存</strong>
+<figure class="app"><img class="shot on-iphone only-iphone" src="../img/zh/iphone/record-keep.png" width="640" height="1391" loading="lazy" alt=""><img class="shot on-ipad only-ipad" src="../img/zh/ipad/record-keep.png" width="1120" height="1625" loading="lazy" alt=""></figure></li>
+</ol>
+<p>写着<b>没和这份谱对上</b>时，可能弹的是别的曲子，或者声音太小、弹得太短。点<b>弹的是别的曲子，换一份谱</b>，选对的那份重新对。也可以照样保存，只是放的时候没有竖线。</p>
+
+<h2 id="listen">回放</h2>
+<p>有了录音，底部会多出<b>听</b>。点它，在<b>App 的吉他声</b>和你的录音之间选。选录音时，速度那里显示的是你实际弹的速度，不能调；要换速度，就换回 App 的吉他声。</p>
+<figure class="app"><img class="shot on-iphone only-iphone" src="../img/zh/iphone/record-list.png" width="640" height="1391" loading="lazy" alt=""><img class="shot on-ipad only-ipad" src="../img/zh/ipad/record-list.png" width="1120" height="1625" loading="lazy" alt=""></figure>
+
+<h2 id="manage">管理录音</h2>
+<p>在<b>听</b>的列表里，点录音右边的三点：</p>
+<ul>
+<li><b>分享</b>：发给也用 BrioStave 的人，对方能对着谱子听，见<a href="share.html#take">分享录音</a>。</li>
+<li><b>导出 WAV</b>：普通的声音文件，任何播放器都能放。</li>
+<li><b>改名</b>、<b>换到别的谱</b>、<b>删除</b>。</li>
+</ul>
+
+<h2 id="limits">要知道的</h2>
+<ul>
+<li>从曲子中间弹起、又很短的录音，有时对不上谱。录长一些，或先点好开始的小节。</li>
+<li>弹错或停顿的小节可能没对准，保存前会写明是第几小节，放到那里时竖线会偏。</li>
+<li>声音存的是压缩格式，不是无损录音。</li>
+</ul>
+
+<div class="pager">
+<a href="practise.html"><small>上一篇</small>练琴</a>
+<a class="next" href="notes.html"><small>下一篇</small>笔记</a>
+</div>
+<footer>BrioStave 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
+</main>
+</div>
+</body>
+</html>

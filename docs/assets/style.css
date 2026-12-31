@@ -1,16 +1,16 @@
-:root {
+:root { color-scheme: light;
   --bg: #ffffff; --panel: #f6f8fa; --ink: #1b2330; --muted: #5b6676; --line: #e3e8ee;
   --accent: #0a7cff; --accent-soft: #e8f2ff; --code: #f1f4f8; --ok: #12824c; --ok-soft: #e7f6ee;
   --warn: #9a5b00; --warn-soft: #fff4dd; --bad: #b3261e; --bad-soft: #fdecea; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]) { color-scheme: dark;
     --bg: #0d1117; --panel: #141a22; --ink: #e6ebf2; --muted: #98a4b3; --line: #232c38;
     --accent: #58a6ff; --accent-soft: #10243d; --code: #1a222d; --ok: #4ecb8b; --ok-soft: #0f2a1d;
     --warn: #f0b75a; --warn-soft: #2e2410; --bad: #ff8a80; --bad-soft: #33161a; --shadow: none;
   }
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"] { color-scheme: dark;
   --bg: #0d1117; --panel: #141a22; --ink: #e6ebf2; --muted: #98a4b3; --line: #232c38;
   --accent: #58a6ff; --accent-soft: #10243d; --code: #1a222d; --ok: #4ecb8b; --ok-soft: #0f2a1d;
   --warn: #f0b75a; --warn-soft: #2e2410; --bad: #ff8a80; --bad-soft: #33161a; --shadow: none;
@@ -127,3 +127,15 @@ div.pair figure.phone { margin: 0; flex: 1 1 240px; max-width: 300px; }
 .diagram-svg svg { display: block; width: 100%; height: auto; }
 
 .brand img { width: 28px; height: 28px; border-radius: 22%; display: block; }
+
+/* The iPhone / iPad switch: both pictures are in the page, one is shown. */
+.devices { display: flex; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 2px; }
+.devices button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; line-height: 28px; padding: 0 11px; border-radius: 6px; cursor: pointer; }
+:root[data-device="iphone"] .devices button[data-device="iphone"], :root[data-device="ipad"] .devices button[data-device="ipad"] {
+  background: var(--bg); color: var(--accent); box-shadow: 0 1px 3px rgba(16,24,40,.18); }
+:root[data-device="iphone"] .only-ipad, :root[data-device="ipad"] .only-iphone { display: none; }
+figure.app .on-iphone { width: 300px; }
+figure.app .on-ipad { width: 560px; border-radius: 14px; }
+ol.steps figure.app { max-width: none; }
+@media (max-width: 560px) { .brand small { display: none; } .top { gap: 8px; padding: 0 12px; } .devices button { padding: 0 8px; } }
+@media (max-width: 420px) { .brand span { display: none; } }

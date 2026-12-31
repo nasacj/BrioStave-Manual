@@ -1,8 +1,35 @@
 (function () {
-  var root = document.documentElement, key = "sdrviewer-manual-theme", saved = null;
+  var root = document.documentElement, key = "briostave-manual-theme", saved = null;
   try { saved = localStorage.getItem(key); } catch (e) {}
   if (saved) root.setAttribute("data-theme", saved);
+
+  // Pictures from an iPhone or an iPad: the reader's last choice, else the device in hand. An iPad calls itself a Mac with a touch screen.
+  var deviceKey = "briostave-manual-device", device = null;
+  try { device = localStorage.getItem(deviceKey); } catch (e) {}
+  if (device !== "iphone" && device !== "ipad")
+    device = /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ipad" : "iphone";
+  root.setAttribute("data-device", device);
+  function show(next) {
+    // The two pictures differ in height: keep the words being read where they are.
+    var seen = Array.prototype.find.call(document.querySelectorAll("main h1, main h2, main p, main li, main tr, main figure"),
+      function (e) { return e.getBoundingClientRect().bottom > 60; });
+    var before = seen ? seen.getBoundingClientRect().top : 0;
+    root.setAttribute("data-device", next);
+    if (seen) window.scrollBy({top: seen.getBoundingClientRect().top - before, behavior: "instant"});
+    document.querySelectorAll(".devices button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-device") === next);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".devices button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var next = b.getAttribute("data-device");
+        show(next);
+        try { localStorage.setItem(deviceKey, next); } catch (e) {}
+      });
+    });
+    show(device);
     var t = document.getElementById("theme");
     if (t) t.addEventListener("click", function () {
       var dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark"
