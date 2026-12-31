@@ -32,7 +32,6 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 #menu { display: none; }
 .layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
 nav.side { position: sticky; top: 56px; align-self: start; height: calc(100vh - 56px); overflow: auto; padding: 20px 12px 40px 16px; border-right: 1px solid var(--line); }
-nav.side h4 { margin: 18px 8px 6px; font-size: 12px; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 nav.side a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--ink); font-size: 14.5px; }
 nav.side a:hover { background: var(--panel); text-decoration: none; }
 nav.side a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }

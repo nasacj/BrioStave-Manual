@@ -26,21 +26,19 @@ APP = "BrioStave"
 
 # (page, Chinese label, English label). The manual is Chinese until the app has an English interface.
 NAV = [
-    (("开始", "Start"), [("index", "首页", "Home")]),
-    (("导入和浏览", "Import and browse"), [
-        ("import", "导入乐谱", "Import a score"),
-        ("browse", "浏览和播放", "Browse and play"),
-        ("edit", "更正乐谱", "Correct a score"),
-        ("fingering", "标指法", "Fingering")]),
-    (("曲库", "Library"), [("library", "曲库", "Library")]),
-    (("练琴", "Practise"), [("practise", "练琴", "Practise")]),
-    (("录音", "Record"), [("record", "录音", "Record")]),
-    (("笔记", "Notes"), [("notes", "笔记", "Notes")]),
-    (("分享", "Share"), [("share", "分享", "Share")]),
-    (("关于", "About"), [
-        ("limits", "常见问题", "Questions"),
-        ("privacy", "隐私政策", "Privacy policy"),
-        ("credits", "致谢与授权", "Credits")]),
+    ("index", "首页", "Home"),
+    ("import", "导入乐谱", "Import a score"),
+    ("browse", "浏览和播放", "Browse and play"),
+    ("edit", "更正乐谱", "Correct a score"),
+    ("fingering", "标指法", "Fingering"),
+    ("library", "曲库", "Library"),
+    ("practise", "练琴", "Practise"),
+    ("record", "录音", "Record"),
+    ("notes", "笔记", "Notes"),
+    ("share", "分享", "Share"),
+    ("limits", "常见问题", "Questions"),
+    ("privacy", "隐私政策", "Privacy policy"),
+    ("credits", "致谢与授权", "Credits"),
 ]
 
 
@@ -162,7 +160,7 @@ def build(lang):
     t = TEXT[lang]
     other = "en" if lang == "zh" else "zh"
     column = 1 if lang == "zh" else 2
-    names = [item[0] for _, items in NAV for item in flat(items)]
+    names = [item[0] for item in flat(NAV)]
     pages = {name: read(lang, name) for name in names}
     others = {name: read(other, name) is not None for name in names}
     order = [name for name in names if pages[name]]
@@ -178,17 +176,15 @@ def build(lang):
     for name in order:
         title, summary, body = pages[name]
         nav = []
-        for heading, items in NAV:
-            nav.append(f"<h4>{html.escape(heading[column - 1])}</h4>")
-            for item in flat(items):
-                label = html.escape(item[column])
-                classes = (["sub"] if item[3] else []) + (["soon"] if pages[item[0]] is None else [])
-                if pages[item[0]] is None:
-                    nav.append(f'<a class="{" ".join(classes)}">{label}</a>')
-                else:
-                    classes += ["on"] if item[0] == name else []
-                    cls = f' class="{" ".join(classes)}"' if classes else ""
-                    nav.append(f'<a{cls} href="{item[0]}.html">{label}</a>')
+        for item in flat(NAV):
+            label = html.escape(item[column])
+            classes = (["sub"] if item[3] else []) + (["soon"] if pages[item[0]] is None else [])
+            if pages[item[0]] is None:
+                nav.append(f'<a class="{" ".join(classes)}">{label}</a>')
+            else:
+                classes += ["on"] if item[0] == name else []
+                cls = f' class="{" ".join(classes)}"' if classes else ""
+                nav.append(f'<a{cls} href="{item[0]}.html">{label}</a>')
         i = order.index(name)
         pager = ['<div class="pager">']
         if i > 0:
